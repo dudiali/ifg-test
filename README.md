@@ -88,4 +88,4 @@ This project uses [DummyJSON](https://dummyjson.com/) for product data. Its API 
 
 ### Grid View
 
-![Grid View](docs/screenshots/grid-view.png)
+![Grid View](docs/screenshots/grid-vie.png)
