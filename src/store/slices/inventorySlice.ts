@@ -1,3 +1,4 @@
+import { Product } from "@/types/product";
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export type SortField = "title" | "price" | "rating" | "stock";
@@ -18,6 +19,7 @@ export interface InventoryFilters {
 interface InventoryState extends InventoryFilters {
   viewMode: ViewMode;
   isFilterDrawerOpen: boolean;
+  localProducts: Product[];
 }
 
 export const initialState: InventoryState = {
@@ -29,6 +31,7 @@ export const initialState: InventoryState = {
   limit: 10,
   viewMode: "table",
   isFilterDrawerOpen: false,
+  localProducts: [],
 };
 
 const inventorySlice = createSlice({
@@ -89,6 +92,10 @@ const inventorySlice = createSlice({
     ) => {
       Object.assign(state, action.payload);
     },
+
+    addLocalProduct: (state, action: PayloadAction<Product>) => {
+      state.localProducts.unshift(action.payload);
+    },
   },
 });
 
@@ -102,6 +109,7 @@ export const {
   setFilterDrawer,
   resetFilters,
   hydrateFilters,
+  addLocalProduct,
 } = inventorySlice.actions;
 
 export default inventorySlice.reducer;

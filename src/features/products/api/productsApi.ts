@@ -58,6 +58,21 @@ export const productsApi = baseApi.injectEndpoints({
           total = data.total;
         }
 
+        const state = _queryApi.getState() as {
+          inventory?: { localProducts?: Product[] };
+        };
+
+        const localProducts = state.inventory?.localProducts ?? [];
+
+        const existingIds = new Set(products.map((product) => product.id));
+
+        products = [
+          ...products,
+          ...localProducts.filter((product) => !existingIds.has(product.id)),
+        ];
+
+        total = products.length;
+
         if (sortBy) {
           products.sort((a, b) => {
             const first = a[sortBy as keyof Product];
@@ -108,7 +123,59 @@ export const productsApi = baseApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: [{ type: "Product", id: "LIST" }],
+
+      async onQueryStarted(body, { dispatch, getState, queryFulfilled }) {
+        try {
+          const { data: product } = await queryFulfilled;
+
+          const cachedArgs = productsApi.util.selectCachedArgsForQuery(
+            getState(),
+            "getProducts",
+          );
+
+          cachedArgs.forEach((args) => {
+            dispatch(
+              productsApi.util.updateQueryData("getProducts", args, (draft) => {
+                const matchesSearch =
+                  !args.search ||
+                  [product.title, product.description, product.brand]
+                    .join(" ")
+                    .toLowerCase()
+                    .includes(args.search.toLowerCase());
+
+                const matchesCategory =
+                  !args.category || product.category === args.category;
+
+                if (!matchesSearch || !matchesCategory) return;
+
+                draft.total += 1;
+
+                if (args.skip === 0) {
+                  draft.products.unshift(product);
+
+                  if (args.sortBy) {
+                    draft.products.sort((a, b) => {
+                      const first = a[args.sortBy as keyof Product];
+                      const second = b[args.sortBy as keyof Product];
+
+                      const comparison =
+                        typeof first === "string" && typeof second === "string"
+                          ? first.localeCompare(second)
+                          : Number(first) - Number(second);
+
+                      return args.order === "desc" ? -comparison : comparison;
+                    });
+                  }
+
+                  draft.products = draft.products.slice(0, args.limit);
+                }
+              }),
+            );
+          });
+        } catch {
+          // Failed requests do not modify the cache.
+        }
+      },
     }),
 
     updateProduct: builder.mutation<

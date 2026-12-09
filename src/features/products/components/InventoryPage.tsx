@@ -12,11 +12,13 @@ import InventoryPagination from "./InventoryPagination";
 import { useAppSelector } from "@/store/hooks";
 import Toast from "./ui/Toast";
 import MobileFilterDrawer from "./MobileFilterDrawer";
+import ProductFormModal from "./ProductFormModal";
 
 export default function InventoryPage() {
   useInventoryUrlSync();
 
   const [toast, setToast] = useState<MutationError | null>(null);
+  const [showAddProduct, setShowAddProduct] = useState(false);
 
   const viewMode = useAppSelector((state) => state.inventory.viewMode);
 
@@ -52,8 +54,16 @@ export default function InventoryPage() {
 
   return (
     <main className="mx-auto min-h-screen max-w-7xl space-y-6 bg-gray-50 p-4 sm:p-6">
-      <header>
+      <header className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-900">Inventory</h1>
+
+        <button
+          type="button"
+          onClick={() => setShowAddProduct(true)}
+          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+        >
+          + Add Product
+        </button>
       </header>
 
       <InventoryToolbar />
@@ -119,6 +129,10 @@ export default function InventoryPage() {
           onRetry={handleRetry}
           onClose={() => setToast(null)}
         />
+      )}
+
+      {showAddProduct && (
+        <ProductFormModal onClose={() => setShowAddProduct(false)} />
       )}
     </main>
   );

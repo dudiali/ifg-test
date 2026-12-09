@@ -38,9 +38,10 @@ export default function ProductTable({
                   <Image
                     width={12}
                     height={12}
-                    src={product.thumbnail}
+                    src={product.thumbnail || "https://placehold.co/600x400"}
                     alt={product.title}
                     className="h-12 w-12 rounded-lg border border-gray-100 object-cover"
+                    unoptimized
                   />
                   <div className="min-w-0">
                     <p className="font-medium text-gray-900">{product.title}</p>
@@ -56,7 +57,7 @@ export default function ProductTable({
               </td>
 
               <td className="px-5 py-4 font-medium text-gray-900">
-                ${product.price.toFixed(2)}
+                ${(product.price ?? 0).toFixed(2)}
               </td>
 
               <td className="px-5 py-4">
@@ -74,7 +75,7 @@ export default function ProductTable({
               </td>
 
               <td className="px-5 py-4 text-gray-600">
-                ★ {product.rating.toFixed(1)}
+                ★ {(product.rating ?? 0).toFixed(1)}
               </td>
 
               <td className="px-5 py-4">
