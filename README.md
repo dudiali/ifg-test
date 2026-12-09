@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IFG Inventory Management
+
+A simple inventory management app built as part of the IFG Frontend Developer take-home test.
+
+## Features
+
+- View, search, filter, and sort products.
+- Pagination and responsive table/grid views.
+- Update product stock and delete products.
+- Add products using a multi-step form.
+- Form validation and draft saving.
+- Keep filters and pagination in sync with the URL.
+
+## Tech Stack
+
+- Next.js and TypeScript
+- Tailwind CSS
+- Redux Toolkit and RTK Query
+- React Hook Form and Yup
+- Vitest, React Testing Library, and MSW
 
 ## Getting Started
 
-First, run the development server:
+Clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/dudiali/ifg-test.git
+cd ifg-test
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command                 | Description              |
+| ----------------------- | ------------------------ |
+| `npm run dev`           | Start development server |
+| `npm run build`         | Build for production     |
+| `npm run lint`          | Run ESLint               |
+| `npm run type-check`    | Check TypeScript         |
+| `npm run test`          | Run tests                |
+| `npm run test:coverage` | Run tests with coverage  |
 
-## Learn More
+## Testing
 
-To learn more about Next.js, take a look at the following resources:
+Run the test coverage report:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run test:coverage
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Latest result: **49 tests passed**, with over 90% coverage across all metrics.
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project uses [DummyJSON](https://dummyjson.com/) for product data. Its API does not permanently save create, update, or delete operations, so these features are for demonstration purposes.
