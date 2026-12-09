@@ -71,3 +71,21 @@ Latest result before the Add Product implementation: **49 tests passed**, with o
 ## Notes
 
 This project uses [DummyJSON](https://dummyjson.com/) for product data. Its API does not permanently save create, update, or delete operations, so these features are for demonstration purposes.
+
+## Screenshots
+
+### Inventory Dashboard
+
+![Inventory Dashboard](docs/screenshots/inventory.png)
+
+### Search & Filter
+
+![Search and Filter](docs/screenshots/search-filter.png)
+
+### Add Product
+
+![Add Product](docs/screenshots/add-product.png)
+
+### Grid View
+
+![Grid View](docs/screenshots/grid-view.png)
